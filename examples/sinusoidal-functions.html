@@ -1,0 +1,63 @@
+<!-- Esempio: frammento HTML per WordPress. -->
+<article class="sas-wave-article">
+  <style>
+    .sas-wave-article { max-width: 760px; margin: auto; font: 16px/1.65 system-ui, sans-serif; color: #23334a; }
+    .sas-wave-article h2 { font-size: 1.65em; line-height: 1.25; color: #173d75; }
+    .sas-wave-article .lead { font-size: 1.12em; color: #4a607d; }
+    .sas-wave-article .equation { background: #edf4ff; border-radius: 10px; padding: 14px; text-align: center; }
+    .sas-wave-article .simulation { background: #f5f8fc; border: 1px solid #d5e0ee; border-radius: 12px; padding: 16px; }
+    .sas-wave-article canvas { width: 100%; height: auto; background: white; border-radius: 8px; display: block; }
+    .sas-wave-article .controls { display: grid; gap: 8px; margin-top: 12px; }
+    .sas-wave-article label { display: grid; grid-template-columns: 105px 1fr 48px; align-items: center; gap: 8px; font-size: 14px; }
+    .sas-wave-article input { min-width: 0; width: 100%; accent-color: #245fce; }
+    .sas-wave-article .note { border-left: 3px solid #245fce; padding-left: 12px; color: #405675; }
+  </style>
+  <h2>Le funzioni sinusoidali</h2>
+  <p class="lead">Prima di affrontare la trasformata di Fourier, impariamo a leggere una sinusoide: una funzione semplice, ma ricca di significato.</p>
+  <p>Una funzione sinusoidale è descritta da tre parametri: <strong>ampiezza</strong>, pulsazione e fase iniziale.</p>
+  <div class="equation">\[x(t)=A\cos(\omega t+\varphi)\]</div>
+  <p>L'ampiezza \(A\) determina il valore massimo in modulo. La pulsazione \(\omega\) stabilisce la rapidità dell'oscillazione, mentre la fase \(\varphi\) sposta il grafico lungo l'asse del tempo.</p>
+  <h3>Esplora la sinusoide</h3>
+  <p>Prova a cambiare i parametri nell'anteprima interattiva e osserva cosa accade al grafico.</p>
+  <div class="simulation" data-studio-protect>
+    <canvas id="sas-wave-canvas" width="720" height="300" aria-label="Grafico della funzione coseno"></canvas>
+    <div class="controls">
+      <label>Ampiezza <input id="sas-wave-a" type="range" min="0.2" max="2" step="0.1" value="1"><output id="sas-wave-a-out">1</output></label>
+      <label>Pulsazione <input id="sas-wave-w" type="range" min="0.5" max="4" step="0.1" value="1"><output id="sas-wave-w-out">1</output></label>
+      <label>Fase <input id="sas-wave-p" type="range" min="-3.14" max="3.14" step="0.1" value="0"><output id="sas-wave-p-out">0</output></label>
+    </div>
+  </div>
+  <h3>Periodo e frequenza</h3>
+  <p>Il periodo \(T\) è il tempo necessario per completare un'oscillazione. La frequenza \(f\) indica quante oscillazioni avvengono in un secondo.</p>
+  <div class="equation">\[T=\frac{2\pi}{\omega},\qquad f=\frac{1}{T}\]</div>
+  <p class="note">Aumentare la pulsazione significa ridurre il periodo, non aumentare l'ampiezza.</p>
+  <script>
+    (() => {
+      const c = document.getElementById('sas-wave-canvas');
+      const ctx = c.getContext('2d');
+      const a = document.getElementById('sas-wave-a');
+      const w = document.getElementById('sas-wave-w');
+      const p = document.getElementById('sas-wave-p');
+      function draw() {
+        const A = Number(a.value), W = Number(w.value), P = Number(p.value);
+        for (const input of [a, w, p]) document.getElementById(input.id + '-out').textContent = Number(input.value).toFixed(1);
+        const width = c.width, height = c.height, mid = height / 2;
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height);
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+        for (let x = 0; x <= width; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke(); }
+        for (let y = 30; y < height; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke(); }
+        ctx.strokeStyle = '#8799b0'; ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(width, mid); ctx.stroke();
+        ctx.strokeStyle = '#245fce'; ctx.lineWidth = 3; ctx.beginPath();
+        for (let x = 0; x < width; x++) {
+          const t = x / width * 4 * Math.PI;
+          const y = mid - A * 60 * Math.cos(W * t + P);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      for (const input of [a, w, p]) input.addEventListener('input', draw);
+      draw();
+    })();
+  </script>
+</article>

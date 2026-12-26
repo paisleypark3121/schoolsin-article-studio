@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Schoolsin Article Studio</title>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="vendor/prism/prism.js"></script>
+<script defer src="js/math-config.js"></script>
+<script defer src="vendor/mathjax/tex-svg.js"></script>
+<script defer src="js/example.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark" aria-hidden="true">S<span>.</span></div><div><h1>Article Studio</h1><p>SCHOOLSIN / WORKSPACE</p></div></div>
+  <div class="top-actions"><button id="theme" class="quiet" title="Cambia tema" aria-label="Cambia tema">◐</button><button id="import" class="secondary">Importa</button><button id="download" class="secondary">Esporta .html</button><button id="copy" class="primary">Copia per WordPress</button></div>
+</header>
+<main>
+<section class="workspace-header"><div><div class="eyebrow">EDITOR SCIENTIFICO <span class="version">V1.0</span></div><h2>Dal codice all’articolo.</h2><p>Modifica il testo, conserva le simulazioni, esporta il sorgente.</p></div><div class="workspace-meta"><label for="draft-name">Nome della bozza</label><input id="draft-name" value="Articolo senza titolo" maxlength="100"><div id="save-status" class="save-status" role="status">Bozza locale</div></div></section>
+<div class="toolbar" aria-label="Strumenti dell'editor">
+  <div class="segmented" aria-label="Modalità"><button data-mode="split" aria-pressed="true">Affiancato</button><button data-mode="source" aria-pressed="false">HTML</button><button data-mode="visual" aria-pressed="false">Visuale</button><button data-mode="preview" aria-pressed="false">▶ Anteprima</button></div>
+  <div class="tool-group"><button id="undo" title="Annulla (Ctrl/⌘ Z)" aria-label="Annulla">↶</button><button id="redo" title="Ripristina (Ctrl/⌘ Shift Z)" aria-label="Ripristina">↷</button></div>
+  <div class="tool-group devices" aria-label="Larghezza anteprima"><button data-width="100%" aria-pressed="true" title="Desktop">Desktop</button><button data-width="768px" aria-pressed="false" title="Tablet">Tablet</button><button data-width="390px" aria-pressed="false" title="Mobile">Mobile</button></div>
+  <button id="settings" class="quiet" title="Impostazioni">⚙ Impostazioni</button>
+</div>
+<section id="workspace" class="workspace mode-split">
+  <section id="source-panel" class="panel source-panel" aria-label="Editor sorgente">
+    <header class="panel-head"><div><span class="panel-kicker">01 / SORGENTE</span><h3>HTML</h3></div><button id="apply" class="secondary small">Aggiorna visuale</button></header>
+    <div class="code-shell"><pre id="highlight" aria-hidden="true"><code id="highlight-code" class="language-markup"></code></pre><textarea id="source" aria-label="Codice HTML dell'articolo" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+    <footer class="panel-foot"><span id="source-stats">0 caratteri</span><span id="source-state">Sincronizzato</span></footer>
+  </section>
+  <section id="render-panel" class="panel render-panel" aria-label="Editor visuale e anteprima">
+    <header class="panel-head"><div><span class="panel-kicker" id="render-kicker">02 / VISUALE</span><h3 id="render-title">Articolo modificabile</h3></div><button id="refresh-preview" class="secondary small" hidden>Riavvia</button><span id="visual-count" class="count">0 blocchi</span></header>
+    <div id="format-toolbar" class="format-toolbar" aria-label="Formattazione">
+      <button data-command="bold" title="Grassetto" aria-label="Grassetto"><b>B</b></button><button data-command="italic" title="Corsivo" aria-label="Corsivo"><i>I</i></button><button data-command="underline" title="Sottolineato" aria-label="Sottolineato"><u>U</u></button><button data-command="strikeThrough" title="Barrato" aria-label="Barrato"><s>S</s></button><button data-command="removeFormat" title="Rimuovi formattazione" aria-label="Rimuovi formattazione">Tx</button><button id="link" title="Inserisci collegamento">Link</button>
+      <span class="toolbar-separator"></span><select id="block-type" aria-label="Tipo di blocco"><option value="">Tipo blocco</option><option value="p">Paragrafo</option><option value="h1">Titolo H1</option><option value="h2">Titolo H2</option><option value="h3">Titolo H3</option><option value="h4">Titolo H4</option><option value="h5">Titolo H5</option><option value="h6">Titolo H6</option><option value="blockquote">Citazione</option></select><button id="add-paragraph" title="Aggiungi paragrafo dopo il blocco">+ ¶</button><button id="delete-block" title="Elimina il blocco selezionato">Elimina</button><button id="math-list" title="Modifica una formula esistente">∑ Formule</button>
+    </div>
+    <div id="render-hint" class="render-hint">Clicca un testo evidenziato per modificarlo; doppio clic su una formula. Gli script sono disattivati.</div>
+    <div id="frame-stage" class="frame-stage"><iframe id="visual-frame" title="Articolo modificabile" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe><iframe id="preview-frame" title="Anteprima interattiva" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe></div>
+    <footer class="panel-foot"><span id="selection-info">Nessun blocco selezionato</span><span id="preview-status">Script disattivati</span></footer>
+  </section>
+</section>
+<div class="bottom-bar"><span>Il sorgente resta il riferimento. Le modifiche visuali non esportano il DOM generato dagli script.</span><button id="example" class="text-button">Carica esempio</button><button id="help" class="text-button">Guida rapida</button></div>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+</main>
+<dialog id="import-dialog"><form method="dialog" class="dialog-head"><div><span class="eyebrow">NUOVO CONTENUTO</span><h2>Importa HTML</h2></div><button value="cancel" class="quiet" aria-label="Chiudi">✕</button></form><p>Incolla un frammento WordPress o un documento HTML. La bozza corrente sarà sostituita.</p><textarea id="import-text" rows="9" placeholder="&lt;article&gt;...&lt;/article&gt;" spellcheck="false"></textarea><div class="dialog-actions"><label class="secondary file-button">Scegli file<input id="file-input" type="file" accept=".html,.htm,.txt,text/html,text/plain"></label><button id="confirm-import" class="primary">Importa codice</button></div></dialog>
+<dialog id="math-dialog"><form method="dialog" class="dialog-head"><div><span class="eyebrow">EDITOR MATEMATICO</span><h2>Formula LaTeX</h2></div><button value="cancel" class="quiet" aria-label="Chiudi">✕</button></form><label for="math-select">Formula nell’articolo</label><select id="math-select"></select><label for="math-input">Sorgente LaTeX (senza delimitatori)</label><textarea id="math-input" rows="4" spellcheck="false"></textarea><div id="math-symbols" class="math-symbols"></div><div id="math-preview" class="math-preview" aria-live="polite"></div><p class="muted" id="math-delimiter"></p><div class="dialog-actions"><button id="save-math" class="primary">Applica formula</button></div></dialog>
+<dialog id="settings-dialog"><form method="dialog" class="dialog-head"><div><span class="eyebrow">WORKSPACE</span><h2>Impostazioni</h2></div><button value="cancel" class="quiet" aria-label="Chiudi">✕</button></form><label class="check-row"><input id="allow-network" type="checkbox"><span><b>Consenti risorse esterne HTTPS</b><small>Permette immagini, stili e script remoti in anteprima. Attiva solo per HTML fidato: il codice potrebbe trasmettere dati a terzi.</small></span></label><label for="base-url">URL base per risorse relative (facoltativo)</label><input id="base-url" type="url" placeholder="https://www.schoolsin.it/"><label class="check-row"><input id="single-dollar" type="checkbox"><span><b>Riconosci anche $...$</b><small>Può confondere importi in valuta con formule.</small></span></label><label class="check-row"><input id="preview-math" type="checkbox" checked><span><b>MathJax locale in anteprima</b><small>Disattiva se l’articolo carica già un proprio motore matematico.</small></span></label><div class="dialog-actions"><button id="apply-settings" class="primary">Applica impostazioni</button></div></dialog>
+<dialog id="help-dialog"><form method="dialog" class="dialog-head"><div><span class="eyebrow">GUIDA RAPIDA</span><h2>Come funziona</h2></div><button value="cancel" class="quiet" aria-label="Chiudi">✕</button></form><ol><li>Importa il codice o carica l’esempio.</li><li>In Visuale, clicca un blocco con contorno tratteggiato. Modifica il testo o selezionalo e usa la barra di formattazione.</li><li>Doppio clic su una formula, oppure usa ∑ Formule.</li><li>In Anteprima, gli script vengono eseguiti in un iframe separato. Esegui solo codice fidato.</li><li>Copia per WordPress o esporta un file HTML. La bozza locale non è un backup.</li></ol><p>Le parti complesse (SVG, canvas, script, controlli, HTML non supportato) restano nel sorgente. Per modificarle usa HTML. I frammenti WordPress non eseguono PHP o shortcode server-side qui.</p><p><a href="README.md" target="_blank" rel="noopener">Documentazione del progetto</a></p></dialog>
+</body></html>
